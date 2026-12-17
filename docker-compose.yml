@@ -1,0 +1,15 @@
+# Mahalliy ishlab chiqish uchun PostgreSQL (va keyingi bosqichlarda kerak bo'ladigan Redis)
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: savat
+      POSTGRES_PASSWORD: savat_dev_password
+      POSTGRES_DB: savat
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+volumes:
+  pgdata:

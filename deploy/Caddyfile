@@ -1,0 +1,24 @@
+# DOMAIN qiymati .env.production dan olinadi:
+#   savat.uz  -> Caddy HTTPS sertifikatni (Let's Encrypt) o'zi oladi va yangilaydi
+#   :80       -> domensiz HTTP-test rejimi (IP manzil orqali ochiladi)
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	# API va yuklangan rasmlar: backendga
+	handle /api/* {
+		reverse_proxy api:4000
+	}
+	handle /uploads/* {
+		reverse_proxy api:4000
+	}
+
+	# Qolgani: sayt
+	handle {
+		reverse_proxy web:3000
+	}
+}

@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+/* ============ DESIGN TOKENS ============
+   3 ta asosiy rang: primary (brend), accent (urg'u), neutral (fon/matn).
+   Mavzu <html data-theme="light|dark"> va <html data-brand="..."> orqali boshqariladi. */
+:root {
+  --bg: #f5f6fb;
+  --surface: #ffffff;
+  --surface-2: #edf0f8;
+  --ink: #0b1020;
+  --muted: #586179;
+  --line: #dfe3ef;
+  --primary: #2563eb;
+  --on-primary: #ffffff;
+  --accent: #7c3aed;
+  --shadow: 0 1px 2px rgb(11 16 32 / 0.06), 0 8px 24px rgb(11 16 32 / 0.06);
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #080b17;
+  --surface: #11162a;
+  --surface-2: #1a2038;
+  --ink: #eef1fb;
+  --muted: #98a2bd;
+  --line: #262d48;
+  --primary: #38bdf8;
+  --on-primary: #04121f;
+  --accent: #c084fc;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+
+/* Brend presetlari: [light] va [dark] uchun */
+:root[data-brand='violet'][data-theme='light'] { --primary: #7c3aed; --accent: #2563eb; }
+:root[data-brand='violet'][data-theme='dark'] { --primary: #a78bfa; --on-primary: #120826; --accent: #38bdf8; }
+:root[data-brand='emerald'][data-theme='light'] { --primary: #059669; --accent: #0284c7; }
+:root[data-brand='emerald'][data-theme='dark'] { --primary: #34d399; --on-primary: #03140d; --accent: #38bdf8; }
+:root[data-brand='rose'][data-theme='light'] { --primary: #e11d48; --accent: #7c3aed; }
+:root[data-brand='rose'][data-theme='dark'] { --primary: #fb7185; --on-primary: #1f050b; --accent: #c084fc; }
+:root[data-brand='amber'][data-theme='light'] { --primary: #b45309; --accent: #dc2626; }
+:root[data-brand='amber'][data-theme='dark'] { --primary: #fbbf24; --on-primary: #1c1204; --accent: #f87171; }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --shadow-card: var(--shadow);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  h1, h2, h3 { letter-spacing: -0.02em; font-weight: 800; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: color-mix(in srgb, var(--primary) 30%, transparent); }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+/* ============ ANIMATSIYALAR ============ */
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(1.5deg); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes pulse-ring { 0% { transform: scale(0.9); opacity: 0.55; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes sweep { 0% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(260%) skewX(-20deg); } }
+
+.skeleton { position: relative; overflow: hidden; background: var(--surface-2); }
+.skeleton::after {
+  content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 8%, transparent), transparent);
+  animation: shimmer 1.4s infinite;
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 28s linear infinite; }
+.animate-pulse-ring { animation: pulse-ring 2.4s ease-out infinite; }
+
+/* Tugma ustidan o'tadigan yaltiroq chiziq (hover) */
+.shine { position: relative; overflow: hidden; }
+.shine::after {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+}
+.shine:hover::after { animation: sweep 0.8s ease; }
+
+.glow { box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 40%, transparent), 0 10px 40px color-mix(in srgb, var(--primary) 28%, transparent); }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

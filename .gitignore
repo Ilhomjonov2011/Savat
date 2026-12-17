@@ -1,0 +1,40 @@
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build files
+dist/
+.next/
+**/.next/
+coverage/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+
+# Logs
+*.log
+
+# Uploaded files - saqlanadigan rasmlar GitHub'ga chiqmasin
+uploads/*
+!uploads/.gitkeep
+apps/api/uploads/*
+!apps/api/uploads/.gitkeep
+
+# Test output
+test-results/
+playwright-report/
+
+# Vercel local settings
+.vercel/
+
+# OS files
+.DS_Store
+Thumbs.db
